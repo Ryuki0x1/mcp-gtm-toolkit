@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-gtm-toolkit"
+version = "0.1.0"
+description = "Local MCP tools for website audits, account research, and lead notes"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.26,<2", "anyio>=4.5,<5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+gtm-toolkit = "gtm_toolkit.server:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
