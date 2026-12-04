@@ -1,6 +1,6 @@
 <div align="center">
 
-![GTM and SEO MCP toolkit](https://capsule-render.vercel.app/api?type=rect&color=151c1a&height=150&section=header&text=GTM%20%2B%20SEO%20MCP%20Toolkit&fontSize=34&fontColor=d5e9de&fontAlignY=50)
+![GTM and SEO MCP toolkit](https://capsule-render.vercel.app/api?type=waving&color=0:0E8A83,100:284D9E&height=190&section=header&text=GTM%20%2B%20SEO%20MCP%20Toolkit&fontSize=34&fontColor=ffffff&fontAlignY=38&animation=fadeIn)
 
 **Website research and lead notes, available to your MCP host.**
 
@@ -25,6 +25,12 @@ flowchart LR
   Server -->|validated public HTTP/S| Web[Company website]
   Server -->|parameterized SQL| DB[(Local SQLite)]
 ```
+
+## MCP session
+
+This rendering shows an actual local MCP session with fictional data. The host discovered all three tools, saved a note, and read it from `notes://recent`.
+
+![Rendered MCP session with tool discovery and a fictional saved note](https://raw.githubusercontent.com/Ryuki0x1/readme-screenshots/main/mcp-toolkit-session.png)
 
 ## Tools
 
@@ -82,3 +88,5 @@ The fetcher accepts HTTP(S) on ports 80/443, validates every resolved IP as publ
 ## Proof and limitations
 
 On 2026-12-03, the test suite passed 21 tests covering URL restrictions, special IPv6, redirects to private addresses, mixed DNS results, parsing, SQLite notes and a subprocess MCP stdio roundtrip. A [GitHub Actions run](https://github.com/Ryuki0x1/mcp-gtm-toolkit/actions/runs/46997292574) records checks for commit `1ac6365`. Codex CLI successfully discovered and invoked all three tools using the public Neelakanta Labs site and a separate test database; the test session used an explicit temporary tool-approval override. The project intentionally pins the official MCP SDK v1 major line (`mcp<2`); the official v2 SDK uses a different server entry point and needs a separate migration.
+
+![Decorative wave](https://capsule-render.vercel.app/api?type=waving&color=0:0E8A83,100:284D9E&height=90&section=footer)
