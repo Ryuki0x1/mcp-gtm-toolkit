@@ -1,3 +1,18 @@
+<div align="center">
+
+![GTM and SEO MCP toolkit](https://capsule-render.vercel.app/api?type=rect&color=151c1a&height=150&section=header&text=GTM%20%2B%20SEO%20MCP%20Toolkit&fontSize=34&fontColor=d5e9de&fontAlignY=50)
+
+**Website research and lead notes, available to your MCP host.**
+
+[![Tests](https://github.com/Ryuki0x1/mcp-gtm-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/Ryuki0x1/mcp-gtm-toolkit/actions/workflows/tests.yml)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-315a4a?style=flat-square&logo=python&logoColor=white)
+![Protocol: MCP](https://img.shields.io/badge/Protocol-MCP-315a4a?style=flat-square)
+![Storage: SQLite](https://img.shields.io/badge/Storage-SQLite-315a4a?style=flat-square&logo=sqlite&logoColor=white)
+
+[Tools](#tools) · [Get started](#install-and-run) · [Safety](#boundaries) · [AI agent prompt](#use-with-your-ai-agent)
+
+</div>
+
 # GTM and SEO MCP toolkit
 
 A local Model Context Protocol server that gives an assistant website research and lead-note tools without a paid API or model key.
