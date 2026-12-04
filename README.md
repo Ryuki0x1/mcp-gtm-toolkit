@@ -1,6 +1,8 @@
 # GTM and SEO MCP toolkit
 
-A local Model Context Protocol server that gives compatible assistants three practical account-research tools without a paid API or model key. It audits public page metadata, extracts observable company links and script indicators, and stores short lead notes in local SQLite. It does not send outreach or claim to infer a company's true positioning from a meta description.
+A local Model Context Protocol server that gives an assistant website research and lead-note tools without a paid API or model key.
+
+It audits public page metadata, extracts observable company links and script indicators, and stores short lead notes in local SQLite. It does not send outreach or infer a company's true positioning from a meta description. Codex CLI has invoked all three tools; compatibility with other MCP hosts depends on their configuration.
 
 ```mermaid
 flowchart LR
@@ -29,6 +31,8 @@ py -3.12 -m venv .venv
 `requirements-lock.txt` records the tested Windows dependency versions; other platforms may resolve additional platform-specific dependencies. Install it with `python -m pip install -r requirements-lock.txt` before the editable install when reproducing this environment.
 
 On macOS/Linux use `python3 -m venv .venv` and `.venv/bin/python` in place of the Windows path. If `py` is unavailable, use an installed Python executable explicitly. The server uses stdio and waits for an MCP host; it is not an HTTP endpoint.
+
+After connecting the server to your MCP host, try asking it to audit a public URL you choose, then save a fictional note for `example.com`. Read `notes://recent` if your host exposes resources. Website tools require network access; the note stays in the configured local database.
 
 Example generic MCP host configuration; replace the path with your local executable and use your host's documented config location:
 
@@ -62,4 +66,4 @@ The fetcher accepts HTTP(S) on ports 80/443, validates every resolved IP as publ
 
 ## Proof and limitations
 
-On 2026-12-03, the test suite passed 21 tests covering URL restrictions, special IPv6, redirects to private addresses, mixed DNS results, parsing, SQLite notes and a subprocess MCP stdio roundtrip. Codex CLI successfully discovered and invoked all three tools, using the public Neelakanta Labs site and a separate test database; the test session used an explicit temporary tool-approval override. A recorded demo has not yet been made. The project intentionally pins the official MCP SDK v1 major line (`mcp<2`); the official v2 SDK uses a different server entry point and needs a separate migration.
+On 2026-12-03, the test suite passed 21 tests covering URL restrictions, special IPv6, redirects to private addresses, mixed DNS results, parsing, SQLite notes and a subprocess MCP stdio roundtrip. A [GitHub Actions run](https://github.com/Ryuki0x1/mcp-gtm-toolkit/actions/runs/46997292574) records checks for commit `1ac6365`. Codex CLI successfully discovered and invoked all three tools using the public Neelakanta Labs site and a separate test database; the test session used an explicit temporary tool-approval override. The project intentionally pins the official MCP SDK v1 major line (`mcp<2`); the official v2 SDK uses a different server entry point and needs a separate migration.
