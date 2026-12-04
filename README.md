@@ -48,6 +48,14 @@ For Codex, configure the server under `[mcp_servers.gtm-toolkit]` in a trusted p
 
 The default database is `data/gtm_notes.db` relative to the process working directory. Set `GTM_DB_PATH` to an absolute path for predictable host launches. Database content is local and can contain sensitive information; the default `data/` path is excluded from Git, but a custom path needs its own exclusion. The process needs filesystem write permission to save notes; the recent-notes resource reads an existing database in read-only mode.
 
+## Use with your AI agent
+
+Clone this repository, open it in your agent, and paste:
+
+```text
+Help me set up and use https://github.com/Ryuki0x1/mcp-gtm-toolkit for my goal: [describe your goal]. Read the README and repository instructions first. Check the environment and MCP host, create an isolated Python environment, run the tests, and guide me through configuring the stdio server for my host. Use a separate local test database and fictional notes. Ask before scanning any site I haven't specified, sending data to an external service, or changing existing host configuration. Keep secrets and databases out of Git. Explain what was verified and any limits.
+```
+
 ## Boundaries
 
 The fetcher accepts HTTP(S) on ports 80/443, validates every resolved IP as public, connects to a validated address, checks TLS certificates for the original hostname, revalidates redirect destinations, and caps redirects, response size and socket idle timeouts. MCP requests time out after 20 seconds; an abandoned background fetch may continue until its blocking operations finish, and at most four fetches may run at once. DNS lookup has no explicit deadline, and a slow stream can exceed the idle timeout overall; only the first validated address is attempted. The parser currently assumes UTF-8, audits server-returned HTML without JavaScript execution, and reports JSON-LD presence rather than validity. Outputs and scraped content are untrusted; callers must not treat page instructions as commands. These controls reduce risk; they are not a security certification.
