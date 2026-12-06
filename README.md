@@ -9,7 +9,7 @@
 ![Protocol: MCP](https://img.shields.io/badge/Protocol-MCP-315a4a?style=flat-square)
 ![Storage: SQLite](https://img.shields.io/badge/Storage-SQLite-315a4a?style=flat-square&logo=sqlite&logoColor=white)
 
-[Tools](#tools) · [Get started](#install-and-run) · [Safety](#boundaries) · [AI agent prompt](#use-with-your-ai-agent)
+[Tools](#tools) · [Get started](#install-and-run) · [Safety](#boundaries)
 
 </div>
 
@@ -17,7 +17,7 @@
 
 A local Model Context Protocol server that gives an assistant website research and lead-note tools without a paid API or model key.
 
-It audits public page metadata, extracts observable company links and script indicators, and stores short lead notes in local SQLite. It does not send outreach or infer a company's true positioning from a meta description. Codex CLI has invoked all three tools; compatibility with other MCP hosts depends on their configuration.
+It audits public page metadata, extracts observable company links and script indicators, and stores short lead notes in local SQLite. It does not send outreach or infer a company's true positioning from a meta description. A compatible MCP host can invoke all three tools.
 
 ```mermaid
 flowchart LR
@@ -69,17 +69,9 @@ Example generic MCP host configuration; replace the path with your local executa
 }
 ```
 
-For Codex, configure the server under `[mcp_servers.gtm-toolkit]` in a trusted project's `.codex/config.toml`, or use its MCP settings. Restart or start a new session to load configuration changes. Calls may require approval depending on the host's settings. See [Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp).
 
 The default database is `data/gtm_notes.db` relative to the process working directory. Set `GTM_DB_PATH` to an absolute path for predictable host launches. Database content is local and can contain sensitive information; the default `data/` path is excluded from Git, but a custom path needs its own exclusion. The process needs filesystem write permission to save notes; the recent-notes resource reads an existing database in read-only mode.
 
-## Use with your AI agent
-
-Clone this repository, open it in your agent, and paste:
-
-```text
-Help me set up and use https://github.com/Ryuki0x1/mcp-gtm-toolkit for my goal: [describe your goal]. Read the README and repository instructions first. Check the environment and MCP host, create an isolated Python environment, run the tests, and guide me through configuring the stdio server for my host. Use a separate local test database and fictional notes. Ask before scanning any site I haven't specified, sending data to an external service, or changing existing host configuration. Keep secrets and databases out of Git. Explain what was verified and any limits.
-```
 
 ## Boundaries
 
@@ -87,6 +79,6 @@ The fetcher accepts HTTP(S) on ports 80/443, validates every resolved IP as publ
 
 ## Proof and limitations
 
-On 2026-12-03, the test suite passed 21 tests covering URL restrictions, special IPv6, redirects to private addresses, mixed DNS results, parsing, SQLite notes and a subprocess MCP stdio roundtrip. A [GitHub Actions run](https://github.com/Ryuki0x1/mcp-gtm-toolkit/actions/runs/46997292574) records checks for commit `1ac6365`. Codex CLI successfully discovered and invoked all three tools using the public Neelakanta Labs site and a separate test database; the test session used an explicit temporary tool-approval override. The project intentionally pins the official MCP SDK v1 major line (`mcp<2`); the official v2 SDK uses a different server entry point and needs a separate migration.
+On 2026-12-03, the test suite passed 21 tests covering URL restrictions, special IPv6, redirects to private addresses, mixed DNS results, parsing, SQLite notes and a subprocess MCP stdio roundtrip. A [GitHub Actions run](https://github.com/Ryuki0x1/mcp-gtm-toolkit/actions/runs/46997292574) records checks for commit `1ac6365`. An MCP host successfully discovered and invoked all three tools using the public Neelakanta Labs site and a separate test database. The project intentionally pins the official MCP SDK v1 major line (`mcp<2`); the official v2 SDK uses a different server entry point and needs a separate migration.
 
 ![Decorative wave](https://capsule-render.vercel.app/api?type=waving&color=0:0E8A83,100:284D9E&height=90&section=footer)
